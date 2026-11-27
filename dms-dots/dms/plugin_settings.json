@@ -6,12 +6,24 @@
     "autoSetDND": true
   },
   "breathing": {
-    "enabled": true
+    "enabled": false
   },
   "appShortcut": {
     "enabled": true
   },
   "alarmClock": {
+    "enabled": true
+  },
+  "wallpaperDiscovery": {
+    "enabled": true
+  },
+  "catWidget": {
+    "enabled": true,
+    "showCpuPercent": false,
+    "idleThreshold": 15,
+    "catSize": 24
+  },
+  "wallpaperCarousel": {
     "enabled": true
   }
 }

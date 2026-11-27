@@ -20,7 +20,6 @@
 ------------------
 ---- MONITORS ----
 ------------------
-
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "HDMI-A-1",
@@ -112,11 +111,12 @@ hl.config({
         gaps_out = 1,
 
         border_size = 1,
-
         col = {
             active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+          inactive_border = "rgba(595959aa)",
         },
+
+
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
@@ -260,6 +260,35 @@ hl.on("workspace.removed", schedule_compact)
 hl.on("window.destroy", schedule_compact)
 hl.on("window.close", schedule_compact)
 hl.on("window.move_to_workspace", schedule_compact)
+
+-- Phantom next workspace: when workspace N has windows, keep N+1 visible on the bar (like Niri)
+local phantom_rule = nil
+local function update_phantom_workspace()
+    local all_ws = hl.get_workspaces()
+    local max_occupied = 0
+    for _, ws in ipairs(all_ws) do
+        if not ws.special and ws.id and ws.id > 0 and ws.windows and ws.windows > 0 then
+            if ws.id > max_occupied then max_occupied = ws.id end
+        end
+    end
+    if phantom_rule then
+        phantom_rule:set_enabled(false)
+        phantom_rule = nil
+    end
+    if max_occupied > 0 then
+        phantom_rule = hl.workspace_rule({ workspace = tostring(max_occupied + 1), persistent = true })
+    end
+end
+local function schedule_phantom()
+    -- Run after compact (compact timeout is 150ms, so we wait a bit more)
+    hl.timer(update_phantom_workspace, { timeout = 250, type = "oneshot" })
+end
+hl.on("window.open", schedule_phantom)
+hl.on("window.destroy", schedule_phantom)
+hl.on("window.close", schedule_phantom)
+hl.on("window.move_to_workspace", schedule_phantom)
+hl.on("hyprland.start", update_phantom_workspace)
+hl.on("config.reloaded", schedule_phantom)
 hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
 hl.window_rule({
     name = "no-border-f1",
@@ -335,6 +364,7 @@ hl.config({
         numlock_by_default = true,
 
         follow_mouse  = 1,
+        mouse_refocus = false,
         accel_profile = "flat",
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
@@ -381,7 +411,9 @@ hl.bind(mainMod .. " + N",              hl.dsp.exec_cmd("dms ipc call notificati
 hl.bind(mainMod .. " + SHIFT + N",      hl.dsp.exec_cmd("dms ipc call notepad toggle"))
 hl.bind(mainMod .. " + M",              hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"))
 hl.bind(mainMod .. " + X",              hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
-hl.bind(mainMod .. " + Y",              hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"))
+hl.bind(mainMod .. " + Y",              hl.dsp.exec_cmd("dms ipc call wallpaperCarousel toggle"))
+hl.bind(mainMod .. " + SHIFT + right",  hl.dsp.exec_cmd("dms ipc call wallpaperCarousel cycleNext"))
+hl.bind(mainMod .. " + SHIFT + left",   hl.dsp.exec_cmd("dms ipc call wallpaperCarousel cyclePrevious"))
 hl.bind(mainMod .. " + ALT + L",        hl.dsp.exec_cmd("dms ipc call lock lock"))
 hl.bind(mainMod .. " + O",              hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("dms ipc call hypr toggleBinds"))
@@ -629,3 +661,9 @@ hl.window_rule({
     match           = { class = "^[yY]andex-browser" },
     scrolling_width = 1.0,
 })
+
+-- DMS Include Configs
+require("dms.outputs")
+require("dms.cursor")
+
+
