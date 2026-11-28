@@ -373,7 +373,7 @@ step_packages() {
         qt6-qtwayland qt5-qtwayland kvantum qt6ct qt5ct
         google-roboto-fonts fira-code-fonts
         micro pavucontrol blueman NetworkManager network-manager-applet
-        qbittorrent nodejs npm neovim filelight git
+        qbittorrent nodejs npm neovim filelight git fastfetch
         mangohud kitty ripgrep eza wl-clipboard dconf niri
         gnome-keyring imv mpv nvtop kio-extras kio-admin
         gvfs-mtp gvfs-afc libmtp ffmpegthumbs kdegraphics-thumbnailers

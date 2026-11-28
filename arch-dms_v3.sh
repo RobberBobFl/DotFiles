@@ -199,7 +199,7 @@ if [[ "$choice" == "1" ]]; then
         qt5-wayland kvantum kvantum-qt5 baobab ttf-roboto ttf-fira-code
         ttf-firacode-nerd micro pavucontrol blueman networkmanager
         network-manager-applet thunar nwg-look obsidian qbittorrent nodejs npm
-        neovim geany yazi git mangohud kitty ripgrep eza wl-clipboard dconf niri
+        neovim geany yazi git fastfetch mangohud kitty ripgrep eza wl-clipboard dconf niri
         hyprland xdg-desktop-portal-hyprland
         keyd celluloid imv xarchiver xfce4-settings gvfs-mtp gvfs-afc libmtp
         tumbler nvtop gnome-disk-utility heroic-games-launcher-bin
@@ -223,7 +223,7 @@ elif [[ "$choice" == "2" ]]; then
         qt6-wayland qt5-wayland kvantum kvantum-qt5 ttf-roboto ttf-fira-code
         ttf-firacode-nerd micro pavucontrol blueman networkmanager
         network-manager-applet nwg-look obsidian qbittorrent nodejs npm neovim
-        filelight yazi git mangohud kitty ripgrep eza wl-clipboard dconf niri
+        filelight yazi git fastfetch mangohud kitty ripgrep eza wl-clipboard dconf niri
         hyprland xdg-desktop-portal-hyprland
         keyd gnome-keyring imv mpv nvtop kio-extras kio-admin gvfs-mtp gvfs-afc
         libmtp ffmpegthumbs kdegraphics-thumbnailers gnome-disk-utility
