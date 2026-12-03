@@ -419,56 +419,7 @@ else
     warn "Ни gsettings, ни dconf не найдены, пропускаю настройку темы."
 fi
 
-# =============================================================================
-# --- НАСТРОЙКА: PORTALS (Niri & Hyprland) ---
-# =============================================================================
-
-PORTAL_DIR="/usr/share/xdg-desktop-portal"
-run_cmd sudo mkdir -p "$PORTAL_DIR"
-
-# 1) Niri portals
-if [ -f "$USER_HOME/DotFiles/niri-portals.conf" ]; then
-    info "Копирование niri-portals.conf..."
-    run_cmd sudo cp "$USER_HOME/DotFiles/niri-portals.conf" "$PORTAL_DIR/niri-portals.conf"
-elif [ -f "$PORTAL_DIR/niri-portals.conf" ]; then
-    info "Настройка niri-portals.conf..."
-
-    # FileChooser: проверяем наличие, заменяем или добавляем
-    if [ "$DRY_RUN" = true ]; then
-        echo -e "\e[36m[DRY-RUN]\e[0m Проверил бы/добавил бы: FileChooser=gtk;"
-    else
-        if sudo grep -q "^org\.freedesktop\.impl\.portal\.FileChooser=" "$PORTAL_DIR/niri-portals.conf"; then
-            sudo sed -i 's|^org\.freedesktop\.impl\.portal\.FileChooser=.*|org.freedesktop.impl.portal.FileChooser=gtk;|' "$PORTAL_DIR/niri-portals.conf"
-            info "Заменено: FileChooser=gtk;"
-        else
-            echo "org.freedesktop.impl.portal.FileChooser=gtk;" | sudo tee -a "$PORTAL_DIR/niri-portals.conf" > /dev/null
-            info "Добавлено: FileChooser=gtk;"
-        fi
-    fi
-
-    # ScreenCast: проверяем наличие, заменяем или добавляем
-    if [ "$DRY_RUN" = true ]; then
-        echo -e "\e[36m[DRY-RUN]\e[0m Проверил бы/добавил бы: ScreenCast=wlr;"
-    else
-        if sudo grep -q "^org\.freedesktop\.impl\.portal\.ScreenCast=" "$PORTAL_DIR/niri-portals.conf"; then
-            sudo sed -i 's|^org\.freedesktop\.impl\.portal\.ScreenCast=.*|org.freedesktop.impl.portal.ScreenCast=wlr;|' "$PORTAL_DIR/niri-portals.conf"
-            info "Заменено: ScreenCast=wlr;"
-        else
-            echo "org.freedesktop.impl.portal.ScreenCast=wlr;" | sudo tee -a "$PORTAL_DIR/niri-portals.conf" > /dev/null
-            info "Добавлено: ScreenCast=wlr;"
-        fi
-    fi
-else
-    warn "Файл $PORTAL_DIR/niri-portals.conf не найден, пропускаю настройку порталов Niri."
-fi
-
-# 2) Hyprland portals
-if [ -f "$USER_HOME/DotFiles/hyprland-portals.conf" ]; then
-    info "Копирование hyprland-portals.conf..."
-    run_cmd sudo cp "$USER_HOME/DotFiles/hyprland-portals.conf" "$PORTAL_DIR/hyprland-portals.conf"
-else
-    warn "Файл hyprland-portals.conf не найден в DotFiles, пропускаю."
-fi
+# Порталы (hyprland-portals.conf, niri-portals.conf) теперь линкуются из dms-dots/xdg-desktop-portal в ~/.config/xdg-desktop-portal
 
 # =============================================================================
 # --- НАСТРОЙКА: СПЕЦИФИЧНЫЕ ДЛЯ QT ---

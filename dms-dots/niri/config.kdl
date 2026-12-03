@@ -103,7 +103,7 @@ config-notification {
         }
     }
 
-// Твой автозапуск + системный dms 
+// Автозапуск + системный dms
 spawn-sh-at-startup "dms run"
 //spawn-at-startup "noctalia"
 //spawn-sh-at-startup "/usr/lib64/mate-polkit/polkit-mate-authentication-agent-1 &" 
@@ -115,7 +115,7 @@ spawn-sh-at-startup "wlsunset -S 07:00 -s 20:00 -t 3500 -T 6500 -d 0"
 prefer-no-csd 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png" 
 
-// Твои правила окон 
+// Правила окон
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$" 
     open-floating true 
@@ -157,7 +157,7 @@ window-rule {
     default-floating-position x=32 y=32 relative-to="bottom-right" 
 }
 
-// Твои переменные окружения 
+// Переменные окружения
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto" 
     QT_QPA_PLATFORM "wayland" 
@@ -175,7 +175,7 @@ hotkey-overlay {
     skip-at-startup 
 }
 
-// Оставляем только те инклюды, которые ты не просил убрать
+// dms config
 include "dms/alttab.kdl" 
 //include "dms/colors.kdl"
 include "dms/cursor.kdl"

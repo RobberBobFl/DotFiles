@@ -597,46 +597,7 @@ step_theme_portals_qt() {
         warn "Ни gsettings, ни dconf не найдены, пропускаю настройку темы."
     fi
 
-    PORTAL_DIR="/usr/share/xdg-desktop-portal"
-    run_cmd sudo mkdir -p "$PORTAL_DIR"
-
-    # 1) Niri portals
-    if [ -f "$USER_HOME/DotFiles/niri-portals.conf" ]; then
-        info "Копирование niri-portals.conf..."
-        run_cmd sudo cp "$USER_HOME/DotFiles/niri-portals.conf" "$PORTAL_DIR/niri-portals.conf"
-    elif [ -f "$PORTAL_DIR/niri-portals.conf" ]; then
-        info "Настройка niri-portals.conf..."
-
-        if [ "$DRY_RUN" = true ]; then
-            echo -e "\e[36m[DRY-RUN]\e[0m Проверил бы/добавил бы: FileChooser=kde; ScreenCast=wlr;"
-        else
-            if sudo grep -q "^org\.freedesktop\.impl\.portal\.FileChooser=" "$PORTAL_DIR/niri-portals.conf"; then
-                sudo sed -i 's|^org\.freedesktop\.impl\.portal\.FileChooser=.*|org.freedesktop.impl.portal.FileChooser=kde;|' "$PORTAL_DIR/niri-portals.conf"
-                info "Заменено: FileChooser=kde;"
-            else
-                echo "org.freedesktop.impl.portal.FileChooser=kde;" | sudo tee -a "$PORTAL_DIR/niri-portals.conf" > /dev/null
-                info "Добавлено: FileChooser=kde;"
-            fi
-
-            if sudo grep -q "^org\.freedesktop\.impl\.portal\.ScreenCast=" "$PORTAL_DIR/niri-portals.conf"; then
-                sudo sed -i 's|^org\.freedesktop\.impl\.portal\.ScreenCast=.*|org.freedesktop.impl.portal.ScreenCast=wlr;|' "$PORTAL_DIR/niri-portals.conf"
-                info "Заменено: ScreenCast=wlr;"
-            else
-                echo "org.freedesktop.impl.portal.ScreenCast=wlr;" | sudo tee -a "$PORTAL_DIR/niri-portals.conf" > /dev/null
-                info "Добавлено: ScreenCast=wlr;"
-            fi
-        fi
-    else
-        warn "Файл $PORTAL_DIR/niri-portals.conf не найден, пропускаю настройку порталов Niri."
-    fi
-
-    # 2) Hyprland portals
-    if [ -f "$USER_HOME/DotFiles/hyprland-portals.conf" ]; then
-        info "Копирование hyprland-portals.conf..."
-        run_cmd sudo cp "$USER_HOME/DotFiles/hyprland-portals.conf" "$PORTAL_DIR/hyprland-portals.conf"
-    else
-        warn "Файл hyprland-portals.conf не найден в DotFiles, пропускаю."
-    fi
+    # Порталы (hyprland-portals.conf, niri-portals.conf) теперь линкуются из dms-dots/xdg-desktop-portal в ~/.config/xdg-desktop-portal
 
     info "Применение специфичных настроек QT..."
 

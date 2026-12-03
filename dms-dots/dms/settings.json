@@ -493,7 +493,7 @@
   },
   "frameShowOnOverview": true,
   "frameMode": "separate",
-  "configVersion": 42,
+  "configVersion": 50,
   "dockConfigs": [
     {
       "id": "dock",
@@ -505,6 +505,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
@@ -518,10 +519,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -618,7 +621,6 @@
   "hyprlandBlurVariant": "kawase",
   "controlCenterIconScale": 1,
   "displayFontFamily": "DM Serif Display",
-  "animationDuration": 250,
   "springBounce": 1,
   "motionEffect": 0,
   "enableRippleEffects": true,
@@ -848,5 +850,7 @@
   ],
   "lockScreenShowPowerActions": true,
   "clipboardSize": "compact",
-  "showWeekNumber": false
+  "showWeekNumber": false,
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }
