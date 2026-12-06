@@ -137,7 +137,7 @@
       "row": 6
     }
   ],
-  "audioWheelScrollAmount": 1,
+  "audioWheelScrollAmount": 5,
   "appIdSubstitutions": [],
   "clockDateFormat": "ddd d MMM ",
   "spotlightSectionViewModes": {
@@ -244,6 +244,18 @@
           "clockCompactMode": false,
           "clockDateOrder": "timeFirst",
           "clockNotificationBadge": false
+        },
+        {
+          "id": "music",
+          "enabled": true,
+          "mediaStyle": "controls",
+          "mediaSize": 0,
+          "mediaAdaptiveWidthEnabled": true,
+          "mediaShowLyrics": false,
+          "mediaVisualizerMode": "always",
+          "mediaTitleMode": "always",
+          "mediaShowCoverArt": true,
+          "audioScrollMode": "nothing"
         }
       ],
       "rightWidgets": [
@@ -580,23 +592,7 @@
   "matugenSpec": "dms",
   "matugenScheme": "scheme-tonal-spot",
   "wallpaperBackgroundColorMode": "black",
-  "desktopWidgetInstances": [
-    {
-      "id": "dw_1794548566467_ppyevjdez",
-      "widgetType": "cavaVisualizer",
-      "name": "Cava Visualizer",
-      "enabled": true,
-      "config": {
-        "displayPreferences": [
-          "all"
-        ],
-        "vizMode": "bars",
-        "sensitivity": 100,
-        "colorChoice": "primary",
-        "opacity": 100
-      }
-    }
-  ],
+  "desktopWidgetInstances": [],
   "wallpaperFillMode": "Fill",
   "hostSurfaceColor": "default",
   "cardSurfaceColor": "default",
@@ -851,6 +847,8 @@
   "lockScreenShowPowerActions": true,
   "clipboardSize": "compact",
   "showWeekNumber": false,
-  "motionDuration": 0,
-  "controlCenterColumns": 8
+  "motionDuration": 1,
+  "controlCenterColumns": 8,
+  "soundNewNotification": true,
+  "dashOptions": {}
 }

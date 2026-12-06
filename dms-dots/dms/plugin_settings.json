@@ -1,8 +1,8 @@
 {
   "dankPomodoroTimer": {
-    "enabled": true,
+    "enabled": false,
     "autoStartBreaks": false,
-    "workDuration": "45",
+    "workDuration": "1",
     "autoSetDND": true
   },
   "breathing": {
@@ -25,5 +25,12 @@
   },
   "wallpaperCarousel": {
     "enabled": true
+  },
+  "timeManager": {
+    "enabled": true,
+    "lastMode": "pomodoro",
+    "displayMode": "progress",
+    "pomodoroWorkMinutes": 1,
+    "useSystemSound": false
   }
 }

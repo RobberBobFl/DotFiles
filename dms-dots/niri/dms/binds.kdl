@@ -6,7 +6,9 @@ binds {
     MOD+SPACE { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     MOD+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
     MOD+X { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    MOD+Y { spawn "dms" "ipc" "call" "dankdash" "wallpaper"; }
+    MOD+Y { spawn "dms" "ipc" "call" "wallpaperCarousel" "toggle"; }
+    MOD+SHIFT+RIGHT { spawn "dms" "ipc" "call" "wallpaperCarousel" "cycleNext"; }
+    MOD+SHIFT+LEFT { spawn "dms" "ipc" "call" "wallpaperCarousel" "cyclePrevious"; }
     MOD+1 { focus-workspace 1; }
     MOD+2 { focus-workspace 2; }
     MOD+3 { focus-workspace 3; }
@@ -64,10 +66,10 @@ binds {
     MOD+SHIFT+CTRL+UP { move-column-to-monitor-up; }
     MOD+SHIFT+DOWN { focus-monitor-down; }
     MOD+SHIFT+EQUAL { set-window-height "+10%"; }
-    MOD+SHIFT+LEFT { focus-monitor-left; }
+    // MOD+SHIFT+LEFT { focus-monitor-left; }
     MOD+SHIFT+MINUS { set-window-height "-10%"; }
     MOD+SHIFT+R { switch-preset-window-height; }
-    MOD+SHIFT+RIGHT { focus-monitor-right; }
+    // MOD+SHIFT+RIGHT { focus-monitor-right; }
     MOD+SHIFT+UP { focus-monitor-up; }
     MOD+SHIFT+WHEELSCROLLDOWN { focus-column-right; }
     MOD+SHIFT+WHEELSCROLLUP { focus-column-left; }
