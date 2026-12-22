@@ -41,82 +41,108 @@
       "id": "user",
       "enabled": true,
       "w": 10,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 0
     },
     {
       "id": "settings",
       "enabled": true,
       "w": 2,
       "h": 1,
-      "small": true
+      "small": true,
+      "col": 0,
+      "row": 1
     },
     {
       "id": "lock",
       "enabled": true,
       "w": 2,
       "h": 1,
-      "small": true
+      "small": true,
+      "col": 2,
+      "row": 1
     },
     {
       "id": "power",
       "enabled": true,
       "w": 2,
       "h": 1,
-      "small": true
+      "small": true,
+      "col": 4,
+      "row": 1
     },
     {
       "id": "volumeSlider",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 2
     },
     {
       "id": "brightnessSlider",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 3
     },
     {
       "id": "wifi",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 4
     },
     {
       "id": "bluetooth",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 5
     },
     {
       "id": "audioOutput",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 7
     },
     {
       "id": "audioInput",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 8
     },
     {
       "id": "nightMode",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 9
     },
     {
       "id": "darkMode",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 10
     },
     {
       "id": "battery",
       "enabled": true,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 6
     },
     {
       "id": "runningApps",
@@ -125,7 +151,7 @@
       "h": 1,
       "small": true,
       "col": 0,
-      "row": 6
+      "row": 11
     },
     {
       "id": "edit",
@@ -133,8 +159,8 @@
       "w": 2,
       "h": 1,
       "small": true,
-      "col": 7,
-      "row": 6
+      "col": 6,
+      "row": 12
     }
   ],
   "audioWheelScrollAmount": 5,
@@ -239,6 +265,10 @@
       ],
       "centerWidgets": [
         {
+          "id": "PomodoroForDux",
+          "enabled": true
+        },
+        {
           "id": "clock",
           "enabled": true,
           "clockCompactMode": false,
@@ -286,7 +316,9 @@
         {
           "id": "keyboard_layout_name",
           "enabled": true,
-          "keyboardLayoutNameCompactMode": true
+          "keyboardLayoutNameCompactMode": true,
+          "overflowMode": "section",
+          "keyboardLayoutNameShowIcon": false
         },
         {
           "id": "notificationButton",
@@ -372,10 +404,6 @@
           "runningAppsGroupByApp": false,
           "runningAppsCurrentWorkspace": false,
           "runningAppsCurrentMonitor": false
-        },
-        {
-          "id": "dankPomodoroTimer",
-          "enabled": true
         }
       ],
       "centerWidgets": [
@@ -505,7 +533,7 @@
   },
   "frameShowOnOverview": true,
   "frameMode": "separate",
-  "configVersion": 50,
+  "configVersion": 52,
   "dockConfigs": [
     {
       "id": "dock",
@@ -524,6 +552,7 @@
       "spacing": 6,
       "itemSpacing": 6,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -639,14 +668,14 @@
     },
     {
       "id": "wallpaper",
+      "enabled": false
+    },
+    {
+      "id": "wellbeing",
       "enabled": true
     },
     {
       "id": "weather",
-      "enabled": true
-    },
-    {
-      "id": "wellbeing",
       "enabled": true
     },
     {
@@ -655,6 +684,10 @@
     },
     {
       "id": "settings",
+      "enabled": false
+    },
+    {
+      "id": "profiles",
       "enabled": false
     }
   ],
@@ -850,5 +883,102 @@
   "motionDuration": 1,
   "controlCenterColumns": 8,
   "soundNewNotification": true,
-  "dashOptions": {}
+  "dashOptions": {
+    "wellbeing": {
+      "panelColumns": 7,
+      "panelRows": 7
+    }
+  },
+  "wellbeingBreaksEnabled": false,
+  "wellbeingBreakInterval": 60,
+  "wellbeingBreakDuration": 60,
+  "wellbeingBreaksBeforeLong": 1,
+  "wellbeingLongBreakDuration": 15,
+  "wellbeingBreakWarning": 15,
+  "dashCards": [
+    {
+      "id": "clock",
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "weather",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "notifications",
+      "w": 3,
+      "h": 5,
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "calendar",
+      "w": 3,
+      "h": 3,
+      "col": 0,
+      "row": 2
+    },
+    {
+      "id": "plugin_PomodoroForDux",
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "sysmon",
+      "w": 1,
+      "h": 2,
+      "instanceId": "mxmjxxrs6z0nzfxm0xe6yvrwn13z4u",
+      "col": 2,
+      "row": 0,
+      "config": {
+        "layout": "list",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "gpu:0000:03:00.0",
+            "vals": [
+              "usage"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
+    }
+  ],
+  "compositorAnimationPreset": "stock",
+  "compositorAnimationSlowdown": 1,
+  "compositorAnimationOverrides": {},
+  "scrollbarsEnabled": true,
+  "switchStateIcons": false,
+  "hyprlandBlurProportional": false,
+  "blurStrength": 0,
+  "lockScreenBlurStrength": 80,
+  "lockScreenScrimOpacity": 40,
+  "hyprlandGroupbarBlur": false,
+  "hyprlandMotionBlurEnabled": false,
+  "m3ElevationEnabled": true,
+  "bluetoothMprisEnabled": true,
+  "niriOverviewLauncherStyle": "full"
 }

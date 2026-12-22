@@ -32,5 +32,19 @@
     "displayMode": "progress",
     "pomodoroWorkMinutes": 1,
     "useSystemSound": false
+  },
+  "pomodoroForDux": {
+    "enabled": false,
+    "workDuration": 61,
+    "breakStartSound": "calm-drop",
+    "soundVolume": 100,
+    "autoStartBreaks": false,
+    "showBarText": false
+  },
+  "PomodoroForDux": {
+    "enabled": true,
+    "workDuration": 61,
+    "soundVolume": 100,
+    "showBarText": false
   }
 }

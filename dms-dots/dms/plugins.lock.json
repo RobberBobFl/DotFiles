@@ -5,11 +5,6 @@
       "repo": "https://github.com/xi-ve/cat-dms",
       "commit": "eb7b5138b672be3c06445dd80de6bc30c3076030"
     },
-    "dankPomodoroTimer": {
-      "repo": "https://github.com/duxlabs-dev/dux-plugins",
-      "path": "DankPomodoroTimer",
-      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
-    },
     "wallpaperCarousel": {
       "repo": "https://github.com/motor-dev/wallpaperCarousel",
       "commit": "0ed803b40736359d3b32aa9cd3aaf342b3695759"
