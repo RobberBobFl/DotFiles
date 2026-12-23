@@ -64,7 +64,6 @@
     "matugenSpec": "dms",
     "blurredWallpaperLayer": true,
     "blurWallpaperOnOverview": true,
-    "matugenTemplateHyprland": false,
     "matugenTemplateMangowc": false,
     "matugenTemplateZenBrowser": false,
     "matugenTemplateEquibop": false,
@@ -79,7 +78,6 @@
     "floatingWindowSyncGlobal": false,
     "dankLauncherV2BorderEnabled": true,
     "density": "compact",
-    "barElevationEnabled": false,
     "barConfigs": [
       {
         "id": "default",
@@ -695,7 +693,6 @@
     "niriLayoutGapsOverride": -2,
     "niriLayoutRadiusOverride": 1,
     "niriLayoutBorderSize": 2,
-    "compositorAnimationPreset": "stock",
     "screenPreferences": {
       "wallpaper": [
         "all"
@@ -746,7 +743,7 @@
           "showDigitalSeconds": false,
           "showAnalogNumbers": false,
           "showAnalogSeconds": true,
-          "autoPosition": true,
+          "autoPosition": false,
           "colorMode": "default",
           "customColor": "#ffffff"
         }
@@ -754,7 +751,7 @@
       {
         "id": "lock_date",
         "widgetType": "lockDate",
-        "enabled": true,
+        "enabled": false,
         "config": {
           "displayPreferences": [
             "all"
@@ -800,7 +797,7 @@
             "all"
           ],
           "syncPositionAcrossScreens": true,
-          "showMediaPlayer": false,
+          "showMediaPlayer": true,
           "showWeather": true,
           "background": false
         }
@@ -815,6 +812,21 @@
           ],
           "syncPositionAcrossScreens": true,
           "shape": "round"
+        }
+      },
+      {
+        "id": "lw_1798032794162_up725h0wh",
+        "widgetType": "lockDate",
+        "name": "Date",
+        "enabled": true,
+        "config": {
+          "syncPositionAcrossScreens": true,
+          "displayPreferences": [
+            "all"
+          ],
+          "format": "short",
+          "colorMode": "default",
+          "customColor": "#ffffff"
         }
       }
     ],
@@ -915,7 +927,22 @@
     "dockPins": {
       "dock": []
     },
-    "desktopWidgetInstancePositions": {},
+    "desktopWidgetInstancePositions": {
+      "lock_clock": {
+        "_synced": {
+          "x": 0,
+          "y": 0.022222222222222223,
+          "anchorX": "center",
+          "anchorY": "end"
+        }
+      },
+      "gw_1798032660524_rb1szjpp9": {
+        "_synced": {
+          "x": 0.0125,
+          "y": 0.022222222222222223
+        }
+      }
+    },
     "desktopWidgetGridSettings": {
       "HDMI-A-1": {
         "size": 50
@@ -928,7 +955,11 @@
         "positions": {}
       }
     },
-    "lockScreenWidgetGridSettings": {}
+    "lockScreenWidgetGridSettings": {
+      "HDMI-A-1": {
+        "size": 20
+      }
+    }
   },
   "thumbnail": "",
   "thumbnailUpdated": 0,

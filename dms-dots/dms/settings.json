@@ -32,7 +32,7 @@
   "niriLayoutBorderSize": 2,
   "firstDayOfWeek": 1,
   "clockFormat": "24h",
-  "barElevationEnabled": false,
+  "barElevationEnabled": true,
   "blurBorderOpacity": 1,
   "blurredWallpaperLayer": true,
   "blurWallpaperOnOverview": true,
@@ -192,7 +192,7 @@
   "notepadShowLineNumbers": true,
   "notepadAutoSave": true,
   "batteryCriticalNotificationType": 0,
-  "matugenTemplateHyprland": false,
+  "matugenTemplateHyprland": true,
   "matugenTemplateMangowc": false,
   "matugenTemplateZenBrowser": false,
   "matugenTemplateEquibop": false,
@@ -716,7 +716,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -724,7 +724,7 @@
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "displayPreferences": [
           "all"
@@ -770,7 +770,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "showMediaPlayer": false,
+        "showMediaPlayer": true,
         "showWeather": true,
         "background": false
       }
@@ -785,6 +785,21 @@
         ],
         "syncPositionAcrossScreens": true,
         "shape": "round"
+      }
+    },
+    {
+      "id": "lw_1798032794162_up725h0wh",
+      "widgetType": "lockDate",
+      "name": "Date",
+      "enabled": true,
+      "config": {
+        "syncPositionAcrossScreens": true,
+        "displayPreferences": [
+          "all"
+        ],
+        "format": "short",
+        "colorMode": "default",
+        "customColor": "#ffffff"
       }
     }
   ],
@@ -806,7 +821,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -814,7 +829,7 @@
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "displayPreferences": [
           "all"
@@ -848,7 +863,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "showMediaPlayer": false,
+        "showMediaPlayer": true,
         "showWeather": true,
         "background": false
       }
@@ -863,6 +878,21 @@
         ],
         "syncPositionAcrossScreens": true,
         "shape": "round"
+      }
+    },
+    {
+      "id": "lw_1798032794162_up725h0wh",
+      "widgetType": "lockDate",
+      "name": "Date",
+      "enabled": true,
+      "config": {
+        "syncPositionAcrossScreens": true,
+        "displayPreferences": [
+          "all"
+        ],
+        "format": "short",
+        "colorMode": "default",
+        "customColor": "#ffffff"
       }
     },
     {
@@ -967,7 +997,7 @@
       }
     }
   ],
-  "compositorAnimationPreset": "stock",
+  "compositorAnimationPreset": "dms",
   "compositorAnimationSlowdown": 1,
   "compositorAnimationOverrides": {},
   "scrollbarsEnabled": true,
@@ -980,5 +1010,10 @@
   "hyprlandMotionBlurEnabled": false,
   "m3ElevationEnabled": true,
   "bluetoothMprisEnabled": true,
-  "niriOverviewLauncherStyle": "full"
+  "niriOverviewLauncherStyle": "full",
+  "lockScreenFontFamily": "",
+  "greeterFollowLockScreen": true,
+  "settingsWindowLayout": "integrated",
+  "textRenderQuality": 0,
+  "matugenSurfaceTint": "default"
 }

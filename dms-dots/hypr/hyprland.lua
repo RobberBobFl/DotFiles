@@ -668,3 +668,4 @@ require("dms.cursor")
 
 
 --require("dms.animations")
+require("dms.windowrules")
