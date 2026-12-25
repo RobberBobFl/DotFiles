@@ -209,7 +209,7 @@ if [[ "$choice" == "1" ]]; then
     PKGS_AUR=(
         dux-greeter-git yandex-browser
         geany-themes xdg-terminal-exec qt6ct-kde qt5ct-kde dsearch-bin
-        portprotonqt python-pywalfox dux-shell-git quickshell-git wayfreeze-git
+        portprotonqt python-pywalfox dux-shell-git wayfreeze-git
     )
 
 elif [[ "$choice" == "2" ]]; then
@@ -233,7 +233,7 @@ elif [[ "$choice" == "2" ]]; then
     PKGS_AUR=(
         dux-greeter-git yandex-browser
         xdg-terminal-exec qt6ct-kde qt5ct-kde dsearch-bin
-        portprotonqt python-pywalfox dux-shell-git quickshell-git wayfreeze-git
+        portprotonqt python-pywalfox dux-shell-git wayfreeze-git
     )
 else
     error "Неверный выбор. Введите 1 или 2."

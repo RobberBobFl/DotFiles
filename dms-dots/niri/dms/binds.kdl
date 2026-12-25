@@ -36,7 +36,7 @@ binds {
     MOD+TAB { focus-workspace-previous; }
     MOD+WHEELSCROLLDOWN cooldown-ms=150 { focus-workspace-down; }
     MOD+WHEELSCROLLUP cooldown-ms=150 { focus-workspace-up; }
-    CTRL+ALT+Print { screenshot-window; }
+    CTRL+ALT+Print { spawn-sh "dms screenshot window -d ~/Pictures/Screenshots"; }
     MOD+C { center-column; }
     MOD+CTRL+C { center-visible-columns; }
     MOD+CTRL+DOWN { move-window-down; }
@@ -79,8 +79,8 @@ binds {
     MOD+WHEELSCROLLLEFT { focus-column-left; }
     MOD+WHEELSCROLLRIGHT { focus-column-right; }
     MOD+SHIFT+P { power-off-monitors; }
-    CTRL+Print { screenshot-screen; }
-    Print { screenshot; }
+    CTRL+Print { spawn-sh "dms screenshot full -d ~/Pictures/Screenshots"; }
+    Print { spawn-sh "dms screenshot -d ~/Pictures/Screenshots"; }
     CTRL+ALT+DELETE { quit; }
     MOD+B { spawn "yandex-browser-stable"; }
     MOD+E { spawn "dolphin"; }

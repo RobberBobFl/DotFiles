@@ -418,14 +418,6 @@ hl.bind(mainMod .. " + ALT + L",        hl.dsp.exec_cmd("dms ipc call lock lock"
 hl.bind(mainMod .. " + O",              hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("dms ipc call hypr toggleBinds"))
 
--- Screenshots (interactive region, full screen, window)
--- Раскрывается shell'ом: exec_cmd собирает строку и передаёт в sh, поэтому `~` здесь работает
--- только без кавычек — не оборачивать screenshotDir в кавычки при правках ниже.
-local screenshotDir = "~/Pictures/Screenshots"
-hl.bind("Print",              hl.dsp.exec_cmd("dms screenshot -d " .. screenshotDir))
-hl.bind("CTRL + Print",       hl.dsp.exec_cmd("dms screenshot full -d " .. screenshotDir))
-hl.bind("CTRL + ALT + Print", hl.dsp.exec_cmd("dms screenshot window -d " .. screenshotDir))
-
 -- Window Actions
 hl.bind(mainMod .. " + Q",         hl.dsp.window.close())
 hl.bind(mainMod .. " + C", function ()
@@ -669,3 +661,5 @@ require("dms.cursor")
 
 --require("dms.animations")
 require("dms.windowrules")
+require("dms.binds")
+require("dms.binds-user")
