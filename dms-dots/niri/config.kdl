@@ -77,7 +77,7 @@ spawn-sh-at-startup "dms run"
 //spawn-sh-at-startup "v2rayn"
 spawn-sh-at-startup "~/Throne/Throne"
 //spawn-sh-at-startup "/usr/lib/xdg-desktop-portal-gtk"
-spawn-sh-at-startup "wlsunset -S 07:00 -s 21:00 -t 3500 -T 6500 -d 0"
+//spawn-sh-at-startup "wlsunset -S 07:00 -s 21:00 -t 3500 -T 6500 -d 0"
 
 prefer-no-csd 
 // screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png" 

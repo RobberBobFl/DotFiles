@@ -1015,5 +1015,6 @@
   "greeterFollowLockScreen": true,
   "settingsWindowLayout": "integrated",
   "textRenderQuality": 0,
-  "matugenSurfaceTint": "default"
+  "matugenSurfaceTint": "default",
+  "nightModeExcludeFullscreen": true
 }
