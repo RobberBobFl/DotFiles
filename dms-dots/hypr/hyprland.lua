@@ -20,20 +20,7 @@
 ------------------
 ---- MONITORS ----
 ------------------
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-    output   = "HDMI-A-1",
-    mode     = "1920x1080@74.97",
-    position = "0x0",
-    scale    = 1,
-})
-
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "auto",
-})
+-- Настройки мониторов вынесены в dms/outputs.lua (подключается ниже)
 
 
 -------------------
@@ -45,7 +32,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("dms run")
     hl.exec_cmd("~/Throne/Throne")
     hl.exec_cmd("/usr/lib/xdg-desktop-portal-gtk")
-    hl.exec_cmd("wlsunset -S 07:00 -s 20:00 -t 3500 -T 6500 -d 0")
+    hl.exec_cmd("wlsunset -S 07:00 -s 21:00 -t 3500 -T 6500 -d 0")
 end)
 
 
