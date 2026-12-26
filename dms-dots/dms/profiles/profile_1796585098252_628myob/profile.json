@@ -824,7 +824,7 @@
           "displayPreferences": [
             "all"
           ],
-          "format": "short",
+          "format": "long",
           "colorMode": "default",
           "customColor": "#ffffff"
         }
@@ -940,6 +940,14 @@
         "_synced": {
           "x": 0.0125,
           "y": 0.022222222222222223
+        }
+      },
+      "lw_1798032794162_up725h0wh": {
+        "_synced": {
+          "x": 0,
+          "y": 0.22314814814814815,
+          "anchorX": "center",
+          "anchorY": "end"
         }
       }
     },
