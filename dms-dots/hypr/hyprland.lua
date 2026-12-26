@@ -480,6 +480,7 @@ hl.window_rule({
 })
 
 -- DMS Include Configs
+require("dms.colors")
 require("dms.outputs")
 require("dms.cursor")
 
