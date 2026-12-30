@@ -72,11 +72,8 @@ config-notification {
 
 // Автозапуск + системный dms
 spawn-sh-at-startup "dms run"
-//spawn-at-startup "noctalia"
-//spawn-sh-at-startup "/usr/lib64/mate-polkit/polkit-mate-authentication-agent-1 &" 
 //spawn-sh-at-startup "v2rayn"
 spawn-sh-at-startup "~/Throne/Throne"
-//spawn-sh-at-startup "/usr/lib/xdg-desktop-portal-gtk"
 //spawn-sh-at-startup "wlsunset -S 07:00 -s 21:00 -t 3500 -T 6500 -d 0"
 
 prefer-no-csd 

@@ -1016,5 +1016,6 @@
   "settingsWindowLayout": "integrated",
   "textRenderQuality": 0,
   "matugenSurfaceTint": "default",
-  "nightModeExcludeFullscreen": true
+  "nightModeExcludeFullscreen": false,
+  "configProfileSwitchTransition": "random"
 }

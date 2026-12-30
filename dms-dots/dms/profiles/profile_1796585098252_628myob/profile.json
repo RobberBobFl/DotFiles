@@ -64,6 +64,7 @@
     "matugenSpec": "dms",
     "blurredWallpaperLayer": true,
     "blurWallpaperOnOverview": true,
+    "configProfileSwitchTransition": "random",
     "matugenTemplateMangowc": false,
     "matugenTemplateZenBrowser": false,
     "matugenTemplateEquibop": false,
