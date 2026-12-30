@@ -1,0 +1,375 @@
+# Umbriel configuration
+# Базовый шаблон взят из /usr/share/umbriel/config.toml.
+# Изменения применяются на лету при сохранении файла.
+# Проверка конфига: `umbriel config validate`
+# Документация: https://docs.noctalia.dev/umbriel/
+
+# ==============================================================================
+# Includes
+[include]
+files = []
+
+[include.optional]
+files = []
+
+# ==============================================================================
+# Environment (перенесено из dms-dots/hypr/hyprland.lua и dms-dots/niri/config.kdl)
+[environment]
+XCURSOR_SIZE = "24"
+XCURSOR_THEME = "capitaine-cursors-light"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORMTHEME_QT6 = "qt6ct"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+XDG_MENU_PREFIX = "plasma-"
+TERMINAL = "alacritty"
+XDG_TERMINAL_EXEC = "alacritty"
+
+# ==============================================================================
+# General
+[general]
+autostart = ["dms run", "~/Throne/Throne", "sleep 3 && ~/Telegram/Telegram -startintray"]
+focus_on_activate = true
+
+# ==============================================================================
+# Outputs
+[output.HDMI-A-1]
+mode = "1920x1080@74.973"
+position = [0, 0]
+scale = 1.0
+workspace_axis = "vertical"
+
+# ==============================================================================
+# Appearance (перенесено из dms-dots/hypr/hyprland.lua)
+[appearance]
+border_width = 1
+corner_radius = 0
+
+[appearance.shadow]
+enabled = true
+softness = 4
+
+[appearance.blur]
+enabled = true
+radius = 3
+passes = 2
+
+# ==============================================================================
+# Input (перенесено из dms-dots/hypr/hyprland.lua)
+[input.keyboard]
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.cursor]
+theme = "capitaine-cursors-light"
+size = 24
+hide_when_typing = false
+hide_on_touch = false
+hide_timeout_ms = 0
+
+[input.touchpad]
+natural_scroll = true
+tap = true
+
+[input.touchpad.gestures.three_finger]
+left = "workspaces"
+right = "workspaces"
+
+# ==============================================================================
+# Workspaces
+[workspaces]
+back_and_forth = true
+
+# ==============================================================================
+# Animations (перенесено из dms-dots/hypr/hyprland.lua)
+[animation]
+enabled = true
+
+[animation.beziers]
+md3_decel = [0.05, 0.7, 0.1, 1.0]
+easeOutQuint = [0.23, 1.0, 0.32, 1.0]
+
+[animation.windows_in]
+enabled = true
+style = "popin"
+scale = 0.6
+curve = "md3_decel"
+duration_ms = 200
+
+[animation.windows_out]
+enabled = true
+style = "popin"
+scale = 0.6
+curve = "md3_decel"
+duration_ms = 160
+
+[animation.windows_move]
+enabled = true
+curve = "md3_decel"
+duration_ms = 180
+
+[animation.workspaces]
+enabled = true
+style = "slide"
+curve = "easeOutQuint"
+duration_ms = 240
+
+[animation.scratchpad]
+enabled = true
+curve = "md3_decel"
+duration_ms = 300
+
+# ==============================================================================
+# Keybinds
+# Определение этой таблицы заменяет встроенный набор биндов, поэтому все нужные
+# шорткаты перечислены здесь. Портировано из dms-dots/hypr/dms/binds-user.lua.
+[keybinds]
+
+# Core Applications
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+E" = { action = "spawn dolphin", repeat = false }
+"Mod+B" = { action = "spawn yandex-browser-stable", repeat = false }
+"Mod+Shift+T" = { action = "spawn ~/Telegram/Telegram", repeat = false }
+"XF86Calculator" = { action = "spawn kcalc", repeat = false }
+"F9" = { action = "spawn ~/.config/hypr/scripts/wayland-ocr.sh", repeat = false }
+
+# DMS Shell Integrations (Dux Shell)
+"Mod+Space" = { action = "spawn dms ipc call spotlight toggle", repeat = false }
+"Mod+V" = { action = "spawn dms ipc call clipboard toggle", repeat = false }
+"Mod+N" = { action = "spawn dms ipc call notifications toggle", repeat = false }
+"Mod+Shift+N" = { action = "spawn dms ipc call notepad toggle", repeat = false }
+"Mod+M" = { action = "spawn dms ipc call processlist focusOrToggle", repeat = false }
+"Mod+X" = { action = "spawn dms ipc call powermenu toggle", repeat = false }
+"Mod+Y" = { action = "spawn dms ipc call wallpaperCarousel toggle", repeat = false }
+"Mod+Shift+Right" = { action = "spawn dms ipc call wallpaperCarousel cycleNext", repeat = false }
+"Mod+Shift+Left" = { action = "spawn dms ipc call wallpaperCarousel cyclePrevious", repeat = false }
+"Mod+Alt+L" = { action = "spawn dms ipc call lock lock", allow_when_locked = true, repeat = false }
+# Нативный overview Umbriel (поверх него автоматически подхватывается оверлей DMS)
+"Mod+O" = { action = "overview-toggle", repeat = false }
+# Нативная шпаргалка биндов Umbriel
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+
+# Если понадобится отключение перехвата шорткатов (было дефолтным Mod+Shift+Escape):
+# "Mod+Alt+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Screenshots (interactive region, full screen, window)
+"Print" = { action = "spawn dms screenshot -d ~/Pictures/Screenshots", repeat = false }
+"Ctrl+Print" = { action = "spawn dms screenshot full -d ~/Pictures/Screenshots", repeat = false }
+"Ctrl+Alt+Print" = { action = "spawn dms screenshot window -d ~/Pictures/Screenshots", repeat = false }
+
+# Window Actions
+"Mod+Q" = { action = "window-close", repeat = false }
+# Как в Hyprland: для плавающего окна — window-center, для тайлового — column-center
+"Mod+C" = { action = "spawn sh -c 'umbriel focused-window | grep -q \"\\[float\" && umbriel msg window-center || umbriel msg column-center'", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+# Аналог Niri maximize-window-to-edges (если нужен с рамками/отступами — window-toggle-maximize)
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+# В Umbriel нет dwindle pseudo, поэтому Mod+P — закрепление окна поверх других (дефолт Umbriel)
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+
+# Цикл ширины колонки: 0.333 -> 0.5 -> 0.667 (задано в layout.extent_presets)
+"Mod+R" = "window-cycle-primary-extent"
+
+# Focus Navigation (Arrows & Vim keys)
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+J" = "workspace-next"
+"Mod+K" = "workspace-previous"
+"Mod+Tab" = "workspace-focus-last"
+
+# Move Windows / Swap Columns (Arrows & Vim keys)
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+J" = "window-move-to-workspace-next"
+"Mod+Ctrl+K" = "window-move-to-workspace-previous"
+
+# Workspaces [1-9, 0] (0 -> workspace 10)
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
+
+"Mod+Ctrl+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "window-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "window-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "window-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "window-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "window-move-to-workspace --index 9"
+"Mod+Ctrl+0" = "window-move-to-workspace --index 10"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+
+# Scratchpad
+"Mod+S" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
+
+# Scroll through workspaces with Mod + scroll
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+# Move window across workspaces with Mod + Ctrl + scroll
+"Mod+Ctrl+WheelDown" = "window-move-to-workspace-next"
+"Mod+Ctrl+WheelUp" = "window-move-to-workspace-previous"
+
+# Scroll horizontally through columns with Mod + Shift + scroll
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+
+# Move column left/right with Mod + Ctrl + Shift + scroll
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+# Примечание: перетаскивание и ресайз окон через Mod+LMB/RMB в Umbriel встроены по умолчанию.
+
+# Multimedia, volume, brightness and power keys (DMS / PipeWire)
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 10%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn dms ipc call brightness increment 10 ''", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn dms ipc call brightness decrement 10 ''", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn dms ipc call mpris next", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn dms ipc call mpris previous", allow_when_locked = true }
+"XF86PowerOff" = { action = "spawn dms ipc call powermenu toggle", allow_when_locked = true, repeat = false }
+
+# ==============================================================================
+# Layout
+[layout]
+mode = "scrolling"
+gap = 1
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.dwindle]
+preserve_split = true
+
+[layout.master]
+new_becomes_master = true
+
+[layout.stacking]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ==============================================================================
+# Window rules (Umbriel/Noctalia defaults + перенесено из dms-dots/hypr/hyprland.lua)
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.is_maximized_to_edges = true
+border_width = 0
+corner_radius = 0
+
+# Окна DMS (как в dms/windowrules.lua)
+[[window_rule]]
+match.app_id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+default_floating = true
+opacity = 1.0
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_pinned = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^thunar$"
+match.title = "^Переименовать"
+default_floating = true
+
+[[window_rule]]
+match.app_id = ".*[tT]elegram.*"
+match.title = ".*Просмотр медиа.*"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(org\\.pulseaudio\\.pavucontrol|pavucontrol)$"
+default_floating = true
+default_floating_size_px = { width = 452, height = 685 }
+
+[[window_rule]]
+match.app_id = "^gsimplecal$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^blueman-manager$"
+default_floating = true
+default_floating_size_px = { width = 545, height = 307 }
+
+# Yandex Browser на всю ширину колонки (как в Hyprland/Niri)
+[[window_rule]]
+match.app_id = "^[yY]andex-browser"
+default_scrolling_extent = 1.0
+
+# ==============================================================================
+# Layer rules (DMS)
+[[layer_rule]]
+match.namespace = "^dms:(bar|dock|clipboard|control-center|dash|app-launcher|dankisland|osd|notification).*$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+blur_optimized = false
+
+# ==============================================================================
+# Hot corners
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
