@@ -31,6 +31,7 @@ XDG_TERMINAL_EXEC = "alacritty"
 [general]
 autostart = ["dms run", "~/Throne/Throne", "sleep 3 && ~/Telegram/Telegram -startintray"]
 focus_on_activate = true
+show_cheatsheet = false
 
 # ==============================================================================
 # Outputs
@@ -291,7 +292,7 @@ new_becomes_master = true
 default_extent_fraction = 0.5
 
 # ==============================================================================
-# Window rules (Umbriel/Noctalia defaults + перенесено из dms-dots/hypr/hyprland.lua)
+# Window rules (Umbriel defaults + перенесено из dms-dots/hypr/hyprland.lua)
 [[window_rule]]
 blur = true
 
@@ -353,10 +354,10 @@ match.app_id = "^blueman-manager$"
 default_floating = true
 default_floating_size_px = { width = 545, height = 307 }
 
-# Yandex Browser на всю ширину колонки (как в Hyprland/Niri)
+# Yandex Browser развёрнутым до краёв (как maximize-to-edges в Niri)
 [[window_rule]]
 match.app_id = "^[yY]andex-browser"
-default_scrolling_extent = 1.0
+default_maximize_to_edges = true
 
 # ==============================================================================
 # Layer rules (DMS)
@@ -371,5 +372,5 @@ blur_optimized = false
 # Hot corners
 [hot_corners.top_left]
 enabled = true
-delay_ms = 500
+delay_ms = 250
 action = "overview-open"

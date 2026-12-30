@@ -314,6 +314,10 @@
           "showScreenSharingIcon": true
         },
         {
+          "id": "dms-umbriel-layout",
+          "enabled": true
+        },
+        {
           "id": "keyboard_layout_name",
           "enabled": true,
           "keyboardLayoutNameCompactMode": true,

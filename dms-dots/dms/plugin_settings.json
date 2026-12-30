@@ -46,5 +46,8 @@
     "workDuration": 61,
     "soundVolume": 100,
     "showBarText": false
+  },
+  "dms-umbriel-layout": {
+    "enabled": true
   }
 }

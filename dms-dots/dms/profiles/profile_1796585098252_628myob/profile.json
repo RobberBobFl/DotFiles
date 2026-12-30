@@ -173,6 +173,10 @@
             "showScreenSharingIcon": true
           },
           {
+            "id": "dms-umbriel-layout",
+            "enabled": true
+          },
+          {
             "id": "keyboard_layout_name",
             "enabled": true,
             "keyboardLayoutNameCompactMode": true,
@@ -1021,6 +1025,9 @@
       "workDuration": 61,
       "soundVolume": 100,
       "showBarText": false
+    },
+    "dms-umbriel-layout": {
+      "enabled": true
     }
   }
 }
