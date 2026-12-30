@@ -31,6 +31,7 @@
 hl.on("hyprland.start", function ()
     hl.exec_cmd("dms run")
     hl.exec_cmd("~/Throne/Throne")
+    hl.exec_cmd("sleep 3 && ~/Telegram/Telegram -startintray")
     -- hl.exec_cmd("wlsunset -S 07:00 -s 21:00 -t 3500 -T 6500 -d 0")
 end)
 
