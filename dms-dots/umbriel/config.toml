@@ -9,9 +9,6 @@
 [include]
 files = []
 
-[include.optional]
-files = []
-
 # ==============================================================================
 # Environment (перенесено из dms-dots/hypr/hyprland.lua и dms-dots/niri/config.kdl)
 [environment]
@@ -30,7 +27,7 @@ XDG_TERMINAL_EXEC = "alacritty"
 # General
 [general]
 autostart = ["dms run", "~/Throne/Throne", "sleep 3 && ~/Telegram/Telegram -startintray"]
-focus_on_activate = true
+focus_on_activate = false
 show_cheatsheet = false
 
 # ==============================================================================
@@ -69,13 +66,6 @@ sensitivity = 0.0
 
 [input.focus]
 follows_mouse = "sloppy"
-
-[input.cursor]
-theme = "capitaine-cursors-light"
-size = 24
-hide_when_typing = false
-hide_on_touch = false
-hide_timeout_ms = 0
 
 [input.touchpad]
 natural_scroll = true
@@ -374,3 +364,13 @@ blur_optimized = false
 enabled = true
 delay_ms = 250
 action = "overview-open"
+
+# ==============================================================================
+# DMS_Include
+[include.optional]
+files = [
+    "dms/colors.toml",
+    "dms/cursor.toml",
+    "dms/windowrules.toml",
+    # "dms/layout.toml", # отключено: пока оставляем gap/border/corner_radius из этого файла
+]
