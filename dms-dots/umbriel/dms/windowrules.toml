@@ -1,0 +1,7 @@
+# DMS Window Rules - managed by Dux Modular Shell
+# Do not edit manually; changes may be overwritten
+
+# @id=dms-floating-windows @name=DMS Floating Windows
+[[window_rule]]
+default_floating = true
+match.app_id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"

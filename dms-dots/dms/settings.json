@@ -314,15 +314,15 @@
           "showScreenSharingIcon": true
         },
         {
-          "id": "dms-umbriel-layout",
-          "enabled": true
-        },
-        {
           "id": "keyboard_layout_name",
           "enabled": true,
           "keyboardLayoutNameCompactMode": true,
           "overflowMode": "section",
-          "keyboardLayoutNameShowIcon": false
+          "keyboardLayoutNameShowIcon": false,
+          "overflowPriority": 0,
+          "keyboardLayoutNameLabelOverrides": {
+            "en-US": "EN"
+          }
         },
         {
           "id": "notificationButton",
@@ -537,7 +537,7 @@
   },
   "frameShowOnOverview": true,
   "frameMode": "separate",
-  "configVersion": 52,
+  "configVersion": 55,
   "dockConfigs": [
     {
       "id": "dock",
@@ -616,7 +616,8 @@
   ],
   "dmsWindowsFloatingSeeded": [
     "niri",
-    "hyprland"
+    "hyprland",
+    "umbriel"
   ],
   "keyboardOptions": "grp:alt_shift_toggle",
   "modalElevationEnabled": true,

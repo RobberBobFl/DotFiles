@@ -30,7 +30,7 @@
     "general"
   ],
   "sync": true,
-  "configVersion": 52,
+  "configVersion": 55,
   "sessionConfigVersion": 8,
   "settings": {
     "currentThemeName": "dynamic",
@@ -173,15 +173,15 @@
             "showScreenSharingIcon": true
           },
           {
-            "id": "dms-umbriel-layout",
-            "enabled": true
-          },
-          {
             "id": "keyboard_layout_name",
             "enabled": true,
             "keyboardLayoutNameCompactMode": true,
             "overflowMode": "section",
-            "keyboardLayoutNameShowIcon": false
+            "keyboardLayoutNameShowIcon": false,
+            "overflowPriority": 0,
+            "keyboardLayoutNameLabelOverrides": {
+              "en-US": "EN"
+            }
           },
           {
             "id": "notificationButton",
@@ -1025,9 +1025,6 @@
       "workDuration": 61,
       "soundVolume": 100,
       "showBarText": false
-    },
-    "dms-umbriel-layout": {
-      "enabled": true
     }
   }
 }
